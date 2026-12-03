@@ -29,6 +29,12 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1,DEPENDENCIES,LICENSE*,NOTICE*}"
+        }
+    }
 }
 
 dependencies {
@@ -44,12 +50,12 @@ dependencies {
     val libsuVersion = "6.0.0"
     implementation("com.github.topjohnwu.libsu:core:$libsuVersion")
     implementation("com.github.topjohnwu.libsu:service:$libsuVersion")
-    implementation("com.github.topjohnwu.libsu:nio:$libsuVersion")
 
     // Fallback Shizuku untuk mode ADB non-root
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
 
-    // Kompresi Zstandard cepat untuk Split APK + Data
-    implementation("com.github.luben:zstd-jni:1.5.6-8@aar")
+    // Kompresi Zstandard (.so Android AAR) & Tar Archive untuk Split APK + Data
+    implementation("com.github.luben:zstd-jni:1.5.5-4@aar")
+    implementation("org.apache.commons:commons-compress:1.27.1")
 }
